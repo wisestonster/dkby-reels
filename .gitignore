@@ -1,0 +1,18 @@
+# 의존성 / 빌드 산출물
+node_modules/
+dist/
+
+# 로컬 SQLite 데이터베이스 (백업 포함)
+data/**/*.db
+data/**/*.db-*
+!data/.gitkeep
+!data/backups/.gitkeep
+
+# 업로드된 미디어
+uploads/*
+!uploads/.gitkeep
+
+# 로컬 환경 설정 / 로그
+.env
+.env.local
+*.log

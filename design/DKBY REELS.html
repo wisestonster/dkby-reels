@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>도깨비릴스 · DKBY REELS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: #050308;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; }
+
+  /* 도깨비불 배경 그라디언트 */
+  body {
+    background:
+      radial-gradient(ellipse at 15% 10%, rgba(255,62,165,0.15) 0%, transparent 45%),
+      radial-gradient(ellipse at 85% 90%, rgba(62,123,255,0.18) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 50%, rgba(184,62,255,0.08) 0%, transparent 55%),
+      #050308;
+    background-attachment: fixed;
+  }
+
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,62,165,0.4); }
+    50% { box-shadow: 0 0 30px rgba(255,62,165,0.7); }
+  }
+
+  /* 스크롤바 커스텀 */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+  /* 페이지 헤더 (제목/설명) */
+  .page-header {
+    max-width: 1400px; margin: 0 auto; padding: 40px 32px 24px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .page-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 42px; font-weight: 800; letter-spacing: -1.5px; margin: 0;
+    background: linear-gradient(135deg, #FF3EA5, #B83EFF, #3E7BFF);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    line-height: 1;
+  }
+  .page-title-kr {
+    font-size: 18px; font-weight: 700; color: rgba(255,255,255,0.6);
+    margin-top: 8px; letter-spacing: -0.5px;
+  }
+  .page-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .page-meta .dot { color: #FF3EA5; }
+
+  /* 씬 카드 그리드 */
+  .scenes {
+    max-width: 1400px; margin: 0 auto; padding: 12px 32px 80px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 40px 32px;
+  }
+  .scene {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .scene-label {
+    display: flex; align-items: baseline; gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 1px;
+    text-transform: uppercase; text-align: center;
+  }
+  .scene-num {
+    color: #FFC93E; font-weight: 700;
+  }
+  .scene-name {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px; font-weight: 700; color: #fff;
+    text-transform: none; letter-spacing: -0.3px;
+  }
+  .scene-desc {
+    font-size: 12px; color: rgba(255,255,255,0.5);
+    max-width: 320px; text-align: center; line-height: 1.5;
+    margin-top: -8px;
+  }
+
+  /* 디바이스 프레임 wrapper - 스케일 */
+  .frame-wrap {
+    transform: scale(0.85);
+    transform-origin: top center;
+    margin-bottom: -140px;
+  }
+</style>
+</head>
+<body>
+
+<!-- 페이지 헤더 -->
+<div class="page-header">
+  <div>
+    <h1 class="page-title">DKBY REELS</h1>
+    <div class="page-title-kr">도깨비릴스 · K-콘텐츠 특화 숏폼</div>
+  </div>
+  <div class="page-meta">
+    <span class="dot">●</span> V2.4.1 &nbsp;·&nbsp;
+    10 SCREENS &nbsp;·&nbsp;
+    IOS + ANDROID (RESPONSIVE)
+  </div>
+</div>
+
+<!-- 씬 그리드 (모든 화면 나열) -->
+<div class="scenes" id="scenes"></div>
+
+<!-- React -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- 앱 코드 (로딩 순서 중요) -->
+<script type="text/babel" src="theme.jsx"></script>
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel" src="ios_frame.jsx"></script>
+<script type="text/babel" src="tweaks_panel.jsx"></script>
+<script type="text/babel" src="screen_feed.jsx"></script>
+<script type="text/babel" src="screen_explore.jsx"></script>
+<script type="text/babel" src="screen_notifications.jsx"></script>
+<script type="text/babel" src="screen_profile.jsx"></script>
+<script type="text/babel" src="screen_upload.jsx"></script>
+<script type="text/babel" src="screen_live.jsx"></script>
+<script type="text/babel" src="screen_onboarding.jsx"></script>
+<script type="text/babel" src="screen_settings.jsx"></script>
+<script type="text/babel" src="overlays.jsx"></script>
+<script type="text/babel" src="tabbar.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect } = React;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "actionVariant": "stacked"
+}/*EDITMODE-END*/;
+
+// 씬 정의 (모든 화면 나열)
+const SCENES = [
+  { id: 'feed', num: '01', ko: '메인 피드', en: 'For You Feed', desc: '풀스크린 세로 영상 + 우측 액션 스택 · 도깨비불 파티클' },
+  { id: 'explore', num: '02', ko: '탐색 & 검색', en: 'Explore', desc: '실시간 트렌드 태그 + 카테고리 필터 + 추천 그리드' },
+  { id: 'notifications', num: '03', ko: '알림', en: 'Notifications', desc: '좋아요 · 팔로우 · 댓글 · 라이브 · 도깨비별 선물' },
+  { id: 'profile', num: '04', ko: '프로필', en: 'Profile', desc: '통계 + 하이라이트 + 영상/저장/좋아요 탭' },
+  { id: 'live', num: '05', ko: '라이브', en: 'Live Stream', desc: '실시간 채팅 + 도깨비별 랭킹 + 하트 파티클' },
+  { id: 'upload', num: '06', ko: '촬영 & 업로드', en: 'Capture', desc: '풀스크린 카메라 + 필터/이펙트 + 사운드 선택' },
+  { id: 'onboarding', num: '07', ko: '온보딩', en: 'Onboarding', desc: '관심사 선택 (K-POP · 먹방 · 트로트 등 15개)' },
+  { id: 'settings', num: '08', ko: '설정', en: 'Settings', desc: '계정 · 알림 · 크리에이터 도구 · 도깨비 프리미엄' },
+  { id: 'feed-comments', num: '09', ko: '댓글 오버레이', en: 'Comments Sheet', desc: '피드 위 바텀시트 · 인기순 · 이모지 빠른 반응' },
+  { id: 'feed-share', num: '10', ko: '공유 시트', en: 'Share Sheet', desc: '카카오톡 · 스토리 · DM · 링크 복사 · 저장' },
+];
+
+function SceneFrame({ scene, actionVariant }) {
+  // 오버레이 씬은 feed 위에 열린 상태로
+  const initialScreen = scene.id.startsWith('feed-') ? 'feed' : scene.id;
+  const [ref, setRef] = useState(null);
+
+  useEffect(() => {
+    if (!ref) return;
+    // 오버레이 씬 처리
+    if (scene.id === 'feed-comments') {
+      // App 내부 state에 접근할 수 없으므로 직접 렌더 방식으로 처리
+    }
+  }, [ref, scene.id]);
+
+  // 오버레이 씬은 별도 처리 (App에 initialOverlay 전달 어려우므로 직접 구현)
+  if (scene.id === 'feed-comments') {
+    return (
+      <window.IOSDevice width={390} height={844} dark={true}>
+        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+          <window.FeedScreen
+            actionVariant={actionVariant}
+            onOpenComments={() => {}}
+            onOpenShare={() => {}}
+            currentVideoIdx={0}
+            setCurrentVideoIdx={() => {}}
+          />
+          <window.TabBar active="feed" onNavigate={() => {}} />
+          <window.CommentsOverlay open={true} onClose={() => {}} video={window.FEED[0]} />
+        </div>
+      </window.IOSDevice>
+    );
+  }
+
+  if (scene.id === 'feed-share') {
+    return (
+      <window.IOSDevice width={390} height={844} dark={true}>
+        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+          <window.FeedScreen
+            actionVariant={actionVariant}
+            onOpenComments={() => {}}
+            onOpenShare={() => {}}
+            currentVideoIdx={1}
+            setCurrentVideoIdx={() => {}}
+          />
+          <window.TabBar active="feed" onNavigate={() => {}} />
+          <window.ShareOverlay open={true} onClose={() => {}} />
+        </div>
+      </window.IOSDevice>
+    );
+  }
+
+  return (
+    <window.IOSDevice width={390} height={844} dark={true}>
+      <window.App actionVariant={actionVariant} initialScreen={initialScreen} />
+    </window.IOSDevice>
+  );
+}
+
+function Page() {
+  const [tweaks, setTweak] = window.useTweaks
+    ? window.useTweaks(TWEAK_DEFAULTS)
+    : [TWEAK_DEFAULTS, () => {}];
+
+  return (
+    <>
+      {SCENES.map(scene => (
+        <div key={scene.id} className="scene" data-screen-label={`${scene.num} ${scene.ko}`}>
+          <div className="frame-wrap">
+            <SceneFrame scene={scene} actionVariant={tweaks.actionVariant} />
+          </div>
+          <div className="scene-label">
+            <span className="scene-num">{scene.num}</span>
+            <span className="scene-name">{scene.ko}</span>
+            <span>· {scene.en}</span>
+          </div>
+          <div className="scene-desc">{scene.desc}</div>
+        </div>
+      ))}
+
+      {window.TweaksPanel && (
+        <window.TweaksPanel>
+          <window.TweakSection title="액션 버튼 스타일">
+            <window.TweakRadio
+              label="레이아웃"
+              value={tweaks.actionVariant}
+              onChange={v => setTweak('actionVariant', v)}
+              options={[
+                { value: 'stacked', label: 'TikTok' },
+                { value: 'pill', label: 'Pill' },
+                { value: 'labeled', label: '라벨' },
+              ]}
+            />
+            <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', marginTop: 8, lineHeight: 1.5 }}>
+              <b style={{ color: '#FFC93E' }}>TikTok</b>: 아이콘 위 + 숫자 아래 (기본)<br/>
+              <b style={{ color: '#FF3EA5' }}>Pill</b>: 가로 pill 형태<br/>
+              <b style={{ color: '#3E7BFF' }}>라벨</b>: 카드 + 한글 라벨
+            </div>
+          </window.TweakSection>
+        </window.TweaksPanel>
+      )}
+    </>
+  );
+}
+
+// 씬 그리드에 렌더
+const root = ReactDOM.createRoot(document.getElementById('scenes'));
+root.render(<Page />);
+</script>
+
+</body>
+</html>
