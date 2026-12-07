@@ -71,4 +71,4 @@ index.html   src/   server/   design/   data/   uploads/   dist/
 - `data/`(백업 포함)와 `uploads/*`는 gitignore 대상이며, 미디어 파일은 `.gitattributes`에서 Git LFS로 처리된다. `data/backups/`의 `.before-*.db`는 수동 스냅샷이라 앱이 참조하지 않는다.
 - `better-sqlite3`와 `rollup`은 네이티브 바이너리를 쓰므로 `node_modules/`가 OS에 종속된다. 현재는 Linux(x64)용으로 설치되어 있다. 같은 폴더를 다른 OS에서 열면 `invalid ELF header` 같은 오류가 나는데, 그때는 그 OS에서 `npm ci`로 다시 설치한다.
 - 의존성 재설치는 `npm install`보다 **`npm ci`**를 쓴다. 이 환경의 npm은 9.2.0이라 최신 npm이 기록한 `libc` 필드를 인식하지 못해, `npm install`을 돌리면 `package-lock.json`에서 해당 메타데이터 39줄이 조용히 삭제된다.
-- 환경변수: `PORT`, `DATABASE_PATH`, `AUTH_SESSION_DAYS` (`.env.example` 참조, 서버가 `.env`를 자동 로드하지는 않는다).
+- 환경변수: `PORT`, `HOST`, `DATABASE_PATH`, `AUTH_SESSION_DAYS` (`.env.example` 참조, 서버가 `.env`를 자동 로드하지는 않는다). `HOST`는 기본값이 `127.0.0.1`이라 외부에서 접속하려면 `0.0.0.0`을 넘겨야 한다 — Vite 개발 서버는 `host: true`로 이미 모든 인터페이스에 열려 있어 이 차이가 프로덕션 전환 시 드러난다.

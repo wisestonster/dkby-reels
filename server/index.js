@@ -273,5 +273,7 @@ app.patch('/api/settings', (req, res) => {
 });
 if (fs.existsSync(path.resolve('./dist'))) { app.use(express.static(path.resolve('./dist'))); app.get(/.*/, (_req, res) => res.sendFile(path.resolve('./dist/index.html'))); }
 app.use((error, _req, res, _next) => { console.error(error); if (error instanceof multer.MulterError) return res.status(400).json({ error: error.code === 'LIMIT_FILE_SIZE' ? '영상은 100MB 이하여야 합니다.' : error.message }); res.status(500).json({ error: '서버에서 문제가 발생했습니다.' }); });
-if (process.env.NODE_ENV !== 'test') app.listen(port, '127.0.0.1', () => console.log(`DKBY API running at http://127.0.0.1:${port}`));
+// 기본은 루프백만 열고, 외부(LAN·도메인)에서 접속하려면 HOST=0.0.0.0으로 띄운다.
+const host = process.env.HOST || '127.0.0.1';
+if (process.env.NODE_ENV !== 'test') app.listen(port, host, () => console.log(`DKBY API running at http://${host}:${port}`));
 export { app };
